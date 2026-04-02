@@ -40,5 +40,14 @@ namespace ADExplorer.Helpers
 
             return false;
         }
+        public static string GetArgument(string[] args, int index)
+        {
+            if (args.Length > index)
+            {
+                return args[index];
+            }
+
+            return string.Empty;
+        }
     }
 }

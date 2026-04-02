@@ -18,6 +18,13 @@ namespace ADExplorer
                 case "users":
                     UserCommand.Run();
                     break;
+                case "computers":
+                    ComputerCommand.Run();
+                    break;
+                case "groups":
+                    CommandRouter.HandleGroupsCommand(args);
+                    break;
+                    
 
                 default:
                     PrintUsage();
@@ -27,9 +34,11 @@ namespace ADExplorer
 
         private static void PrintUsage()
         {
-            Console.WriteLine("Usage:");
+            Console.WriteLine("Usage: [optional]");
             Console.WriteLine("ADExplorer.exe domain\n" +
-                              "ADExplorer.exe users");
+                              "ADExplorer.exe users\n" +
+                              "ADExplorer.exe computers\n" +
+                              "ADExplorer.exe groups [members]\n");
         }
     }
 }
